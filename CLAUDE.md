@@ -2,11 +2,11 @@
 
 ## What this is
 
-Static dataset of Swedish CEO salaries (2024) sourced from Breakit's "Hela lönelistan", augmented with founder status and company revenue. Not an application — no build, no tests, no deps. Just JSON files and the source screenshots.
+Static dataset of Swedish CEO salaries (2024) sourced from Breakit's "Hela lönelistan", augmented with founder status and company revenue. Not an application — no build, no tests, no deps. Just JSON files.
 
 ## Data quality caveats
 
-- The data lives in `ceo_salaries_2024_augmented.json` (310 rows, sorted descending by salary). Salaries went through one correction round and are much more accurate than the initial OCR pass, but a few rows still have OCR-mangled diacritics in CEO names (e.g. `Bergstr6m` → Bergström, `Sjédin` → Sjödin), and a handful merge two adjacent screenshot rows into one entry (e.g. `"Lime Rapunzel" / "Nils Olsson Annika"`, `"Werls" / "Erica Larson Henrik Forsberg"`). Handle these with judgment.
+- The data lives in `ceo_salaries_2024_augmented.json` (310 rows, sorted descending by salary). Salaries went through one correction round and are much more accurate than the initial OCR pass, but a few rows still have OCR-mangled diacritics in CEO names (e.g. `Bergstr6m` → Bergström, `Sjédin` → Sjödin), and a handful merge two adjacent source rows into one entry (e.g. `"Lime Rapunzel" / "Nils Olsson Annika"`, `"Werls" / "Erica Larson Henrik Forsberg"`). Handle these with judgment.
 - Each row carries `salary_2024`, `founder_status`, `notes`, `revenue_sek`, `revenue_year`, `revenue_source`, `revenue_notes`. The notes fields often record OCR corrections — when reasoning about a row, prefer info in notes over inferring from `company` alone.
 - 5 rows have `founder_status: "unknown"`; 11 rows have `revenue_sek: null` (mostly very-early-stage cos with no filed accounts, or mangled names that don't resolve to a single allabolag entity).
 - Revenue figures vary in scope — sometimes a holding/parent entity, sometimes the operating subsidiary, sometimes consolidated group revenue. The `revenue_notes` field records this. For listed groups (Fortnox, Embracer, Hemnet, Apotea, BHG, Pierce, etc.) the figure is typically group-level from the published annual report; for private cos it's whatever allabolag returns for the most prominent entity.

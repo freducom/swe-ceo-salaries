@@ -4,7 +4,7 @@ Dataset of 310 Swedish startup/growth-company CEOs with their 2024 base salary, 
 
 ## Data source — `ceo_salaries_2024_augmented.json`
 
-Salaries were extracted from 13 phone screenshots (`salaries/IMG_7979.png` … `IMG_7991.png`) of [Breakit](https://breakit.se)'s annual "Hela lönelistan" feature. The screenshots were captured in April 2025 and cover the 2024 fiscal year (column `Lön 2024`).
+Salaries were extracted from [Breakit](https://breakit.se)'s annual "Hela lönelistan" feature, captured in April 2025 and covering the 2024 fiscal year (column `Lön 2024`).
 
 Each entry contains:
 
@@ -19,8 +19,8 @@ Each entry contains:
 - `revenue_notes` — caveats (e.g. "group level", "operating subsidiary only", growth rate, profitability)
 
 **Caveats:**
-- Salary values were OCR'd from low-resolution phone screenshots. Some names retain minor errors (e.g. `Bergstr6m` → Bergström, `Sjédin` → Sjödin) where Swedish diacritics weren't recognized cleanly.
-- A few rows merged adjacent entries on the screenshot boundary (e.g. `"Lime Rapunzel" / "Nils Olsson Annika"`, `"Werls" / "Erica Larson Henrik Forsberg"`); these need manual splitting if precision matters.
+- Salary values were OCR'd. Some names retain minor errors (e.g. `Bergstr6m` → Bergström, `Sjédin` → Sjödin) where Swedish diacritics weren't recognized cleanly.
+- A few rows merged adjacent source-row entries (e.g. `"Lime Rapunzel" / "Nils Olsson Annika"`, `"Werls" / "Erica Larson Henrik Forsberg"`); these need manual splitting if precision matters.
 - Salaries and revenues are direct SEK amounts (not thousands).
 
 Founder status and revenue were researched per-CEO. Founder status came from web search across LinkedIn, company websites, Crunchbase, and Swedish business registries. Revenue was sourced primarily from [allabolag.se](https://www.allabolag.se) (Swedish business registry mirror), with fallbacks to [proff.se](https://www.proff.se), company annual reports (especially for listed groups like Fortnox, Embracer, Hemnet, Apotea), and Swedish business press (Breakit, Affärsvärlden).
@@ -104,8 +104,6 @@ The script reads `ceo_salaries_2024_augmented.json` and overwrites the PDF. Re-r
 
 ```
 .
-├── salaries/                              # Source screenshots from Breakit
-│   └── IMG_7979.png … IMG_7991.png
 ├── ceo_salaries_2024_augmented.json       # Salary + founder status + revenue + revenue_group
 ├── founder_research/                      # Per-batch founder lookups
 │   ├── batch_1.json … batch_8.json
