@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Swedish CEO Salaries 2024</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<header>
+  <h1>Swedish CEO Salaries 2024</h1>
+  <p>310 Swedish startup/growth-company CEOs &middot; salary, founder status, company revenue. Sourced from Breakit's "Hela lönelistan" and allabolag.se.</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-button active" data-tab="table">Table</button>
+  <button class="tab-button" data-tab="charts">Charts</button>
+</nav>
+
+<main>
+
+  <section id="tab-table" class="tab-panel active">
+    <div class="controls">
+      <input id="searchInput" type="text" placeholder="Search company or CEO…">
+      <label>Founder:
+        <select id="tableFounder">
+          <option value="all">All</option>
+          <option value="founder-group">Founder/Co-founder</option>
+          <option value="non-founder">Non-founder</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </label>
+      <label>Revenue group:
+        <select id="tableGroup">
+          <option value="all">All</option>
+          <option value="0-100">0–100 MSEK</option>
+          <option value="100-200">100–200 MSEK</option>
+          <option value="200-300">200–300 MSEK</option>
+          <option value="300-500">300–500 MSEK</option>
+          <option value="500-1000">500–1000 MSEK</option>
+          <option value="1000+">1000+ MSEK</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </label>
+      <span class="row-count" id="rowCount"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="company">Company <span class="sort-arrow"></span></th>
+            <th data-key="ceo">CEO <span class="sort-arrow"></span></th>
+            <th data-key="salary_2024" class="num-col">Salary 2024 <span class="sort-arrow"></span></th>
+            <th data-key="founder_status">Founder <span class="sort-arrow"></span></th>
+            <th data-key="revenue_sek" class="num-col">Revenue <span class="sort-arrow"></span></th>
+            <th data-key="revenue_year" class="num-col">Year <span class="sort-arrow"></span></th>
+            <th data-key="revenue_group">Group <span class="sort-arrow"></span></th>
+            <th data-key="notes">Notes <span class="sort-arrow"></span></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-charts" class="tab-panel">
+    <div class="controls">
+      <label>Filter by founder status:
+        <select id="chartFounder">
+          <option value="all">All</option>
+          <option value="founder-group">Founder/Co-founder</option>
+          <option value="non-founder" selected>Non-founder</option>
+        </select>
+      </label>
+      <span class="row-count" id="chartRowCount"></span>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Median CEO annual salary by revenue group</h3>
+        <div class="subtitle">Annual salary in MSEK; revenue groups in MSEK.</div>
+        <div class="chart-wrap"><canvas id="medianChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Average CEO annual salary by revenue group</h3>
+        <div class="subtitle">Annual salary in MSEK; revenue groups in MSEK.</div>
+        <div class="chart-wrap"><canvas id="meanChart"></canvas></div>
+      </div>
+      <div class="chart-card full">
+        <h3>Annual salary vs revenue (scatter, log-x) with linear trendline</h3>
+        <div class="subtitle">Each point is one CEO. Trendline fits annual salary against log(revenue).</div>
+        <div class="chart-wrap"><canvas id="scatterChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
